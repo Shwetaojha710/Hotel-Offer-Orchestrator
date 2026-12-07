@@ -1,0 +1,30 @@
+{
+  "name": "hotel-offer-orchestrator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fetches hotel offers from two suppliers, keeps the cheapest price, and stores the result in Redis.",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsx src/server.ts",
+    "worker": "tsx src/workers/hotel.worker.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@temporalio/client": "^1.27.0",
+    "@temporalio/worker": "^1.27.0",
+    "@temporalio/workflow": "^1.27.0",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "redis": "^4.7.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "5.9"
+  }
+}

@@ -1,0 +1,427 @@
+{
+  "info": {
+    "name": "Hotel Offer Orchestrator",
+    "description": "Sample requests for the hotel offer API, mock suppliers, and health check.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get hotels for Delhi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/hotels?city=delhi",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "delhi"
+            }
+          ]
+        },
+        "description": "Starts the Temporal workflow, compares Supplier A and Supplier B, saves hotels:delhi in Redis, and returns the cheapest offer for each hotel."
+      },
+      "response": [
+        {
+          "name": "Delhi hotels",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hotels?city=delhi",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels"],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "delhi"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"name\": \"Holtin\",\n    \"price\": 5340,\n    \"supplier\": \"Supplier B\",\n    \"commissionPct\": 20\n  },\n  {\n    \"name\": \"ITC Maurya\",\n    \"price\": 9800,\n    \"supplier\": \"Supplier B\",\n    \"commissionPct\": 18\n  },\n  {\n    \"name\": \"Leela Palace\",\n    \"price\": 14500,\n    \"supplier\": \"Supplier B\",\n    \"commissionPct\": 14\n  },\n  {\n    \"name\": \"Radison\",\n    \"price\": 5900,\n    \"supplier\": \"Supplier A\",\n    \"commissionPct\": 13\n  },\n  {\n    \"name\": \"Taj Hotel\",\n    \"price\": 7000,\n    \"supplier\": \"Supplier B\",\n    \"commissionPct\": 15\n  },\n  {\n    \"name\": \"The Oberoi\",\n    \"price\": 12000,\n    \"supplier\": \"Supplier A\",\n    \"commissionPct\": 8\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Get hotels for Mumbai",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/hotels?city=mumbai",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "mumbai"
+            }
+          ]
+        },
+        "description": "Same flow as Delhi for another city that has supplier data."
+      },
+      "response": [
+        {
+          "name": "Mumbai hotels",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hotels?city=mumbai",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels"],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "mumbai"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"name\": \"Holtin\",\n    \"price\": 4800,\n    \"supplier\": \"Supplier B\",\n    \"commissionPct\": 18\n  },\n  {\n    \"name\": \"ITC Grand Central\",\n    \"price\": 8200,\n    \"supplier\": \"Supplier B\",\n    \"commissionPct\": 15\n  },\n  {\n    \"name\": \"JW Marriott\",\n    \"price\": 11000,\n    \"supplier\": \"Supplier B\",\n    \"commissionPct\": 12\n  },\n  {\n    \"name\": \"Marriott\",\n    \"price\": 6800,\n    \"supplier\": \"Supplier A\",\n    \"commissionPct\": 13\n  },\n  {\n    \"name\": \"Oberoi Mumbai\",\n    \"price\": 14000,\n    \"supplier\": \"Supplier A\",\n    \"commissionPct\": 9\n  },\n  {\n    \"name\": \"Taj Lands End\",\n    \"price\": 8700,\n    \"supplier\": \"Supplier B\",\n    \"commissionPct\": 16\n  },\n  {\n    \"name\": \"Trident\",\n    \"price\": 7500,\n    \"supplier\": \"Supplier A\",\n    \"commissionPct\": 11\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Get hotels for a city with no results",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/hotels?city=pune",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "pune"
+            }
+          ]
+        },
+        "description": "Pune is a valid city, but neither supplier has hotels there. The API returns an empty list and saves it in Redis."
+      },
+      "response": [
+        {
+          "name": "Empty hotel list",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hotels?city=pune",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels"],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "pune"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[]"
+        }
+      ]
+    },
+    {
+      "name": "Filter hotels by price",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/hotels?city=delhi&minPrice=3000&maxPrice=6000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "delhi"
+            },
+            {
+              "key": "minPrice",
+              "value": "3000"
+            },
+            {
+              "key": "maxPrice",
+              "value": "6000"
+            }
+          ]
+        },
+        "description": "Run Get hotels for Delhi first. This request reads Redis and does not call the suppliers. The price range is inclusive."
+      },
+      "response": [
+        {
+          "name": "Delhi hotels between 3000 and 6000",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hotels?city=delhi&minPrice=3000&maxPrice=6000",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels"],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "delhi"
+                },
+                {
+                  "key": "minPrice",
+                  "value": "3000"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "6000"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"name\": \"Holtin\",\n    \"price\": 5340,\n    \"supplier\": \"Supplier B\",\n    \"commissionPct\": 20\n  },\n  {\n    \"name\": \"Radison\",\n    \"price\": 5900,\n    \"supplier\": \"Supplier A\",\n    \"commissionPct\": 13\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Filter hotels when Redis has no cached data",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/hotels?city=jaipur&minPrice=1000&maxPrice=9000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "jaipur"
+            },
+            {
+              "key": "minPrice",
+              "value": "1000"
+            },
+            {
+              "key": "maxPrice",
+              "value": "9000"
+            }
+          ]
+        },
+        "description": "Use a city that has not been requested without price filters. Jaipur works until someone calls /api/hotels?city=jaipur."
+      },
+      "response": [
+        {
+          "name": "No cached hotels",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hotels?city=jaipur&minPrice=1000&maxPrice=9000",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels"],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "jaipur"
+                },
+                {
+                  "key": "minPrice",
+                  "value": "1000"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "9000"
+                }
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"No hotel data found for jaipur. Please call /api/hotels?city=jaipur without price filters first.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Check application health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        },
+        "description": "Shows whether Express, Redis, Temporal, Supplier A, and Supplier B are healthy."
+      },
+      "response": [
+        {
+          "name": "All services healthy",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"server\": \"healthy\",\n  \"redis\": \"healthy\",\n  \"temporal\": \"healthy\",\n  \"supplierA\": \"healthy\",\n  \"supplierB\": \"healthy\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Check Supplier A",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/supplierA/hotels?city=delhi",
+          "host": ["{{baseUrl}}"],
+          "path": ["supplierA", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "delhi"
+            }
+          ]
+        },
+        "description": "Mock Supplier A. Shared hotels such as Holtin use different prices from Supplier B."
+      },
+      "response": [
+        {
+          "name": "Supplier A Delhi hotels",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/supplierA/hotels?city=delhi",
+              "host": ["{{baseUrl}}"],
+              "path": ["supplierA", "hotels"],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "delhi"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"hotelId\": \"a1\",\n    \"name\": \"Holtin\",\n    \"price\": 6000,\n    \"city\": \"delhi\",\n    \"commissionPct\": 10\n  },\n  {\n    \"hotelId\": \"a2\",\n    \"name\": \"Radison\",\n    \"price\": 5900,\n    \"city\": \"delhi\",\n    \"commissionPct\": 13\n  },\n  {\n    \"hotelId\": \"a3\",\n    \"name\": \"Taj Hotel\",\n    \"price\": 8500,\n    \"city\": \"delhi\",\n    \"commissionPct\": 12\n  },\n  {\n    \"hotelId\": \"a4\",\n    \"name\": \"The Oberoi\",\n    \"price\": 12000,\n    \"city\": \"delhi\",\n    \"commissionPct\": 8\n  },\n  {\n    \"hotelId\": \"a5\",\n    \"name\": \"Leela Palace\",\n    \"price\": 15000,\n    \"city\": \"delhi\",\n    \"commissionPct\": 11\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Check Supplier B",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/supplierB/hotels?city=delhi",
+          "host": ["{{baseUrl}}"],
+          "path": ["supplierB", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "delhi"
+            }
+          ]
+        },
+        "description": "Mock Supplier B. Holtin, Radison, Taj Hotel, and Leela Palace also exist in Supplier A at different prices."
+      },
+      "response": [
+        {
+          "name": "Supplier B Delhi hotels",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/supplierB/hotels?city=delhi",
+              "host": ["{{baseUrl}}"],
+              "path": ["supplierB", "hotels"],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "delhi"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"hotelId\": \"b1\",\n    \"name\": \"Holtin\",\n    \"price\": 5340,\n    \"city\": \"delhi\",\n    \"commissionPct\": 20\n  },\n  {\n    \"hotelId\": \"b2\",\n    \"name\": \"Radison\",\n    \"price\": 6200,\n    \"city\": \"delhi\",\n    \"commissionPct\": 15\n  },\n  {\n    \"hotelId\": \"b3\",\n    \"name\": \"Taj Hotel\",\n    \"price\": 7000,\n    \"city\": \"delhi\",\n    \"commissionPct\": 15\n  },\n  {\n    \"hotelId\": \"b4\",\n    \"name\": \"ITC Maurya\",\n    \"price\": 9800,\n    \"city\": \"delhi\",\n    \"commissionPct\": 18\n  },\n  {\n    \"hotelId\": \"b5\",\n    \"name\": \"Leela Palace\",\n    \"price\": 14500,\n    \"city\": \"delhi\",\n    \"commissionPct\": 14\n  }\n]"
+        }
+      ]
+    }
+  ]
+}
